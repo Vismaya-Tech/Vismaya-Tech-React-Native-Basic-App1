@@ -1,37 +1,31 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  View,
+  Text,
+  StyleSheet,
+  useColorScheme,
+} from 'react-native';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const theme = useColorScheme(); // 'light' or 'dark'
+
+  const isDark = theme === 'dark';
+
+  const colors = {
+    background: isDark ? '#121212' : '#f2f2f2',
+    text: isDark ? '#ffffff' : '#222222',
+    box: isDark ? '#1e88e5' : '#4a90e2',
+    border: isDark ? '#0d47a1' : '#1d5fa7',
+  };
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+      <Text style={[styles.heading, { color: colors.text }]}>
+        My First React Native App
+      </Text>
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+
     </View>
   );
 }
@@ -39,6 +33,30 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+
+  heading: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    marginBottom: 30,
+  },
+
+  box: {
+    width: 250,
+    padding: 20,
+    marginVertical: 10,
+    borderRadius: 15,
+    borderWidth: 2,
+    alignItems: 'center',
+  },
+
+  boxText: {
+    color: 'white',
+    fontSize: 20,
+    fontWeight: 'bold',
   },
 });
 
